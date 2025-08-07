@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variable Scope with Function</title>
+</head>
+<body>
+    <script>
+        // a: global variable (biến toàn cục) -> global scope (phạm vi toàn cục)
+        // tức là biến a có phạm vi hoạt động ngoài hàm
+        var a = 1; 
+        console.log("a1: " + a); // 1
+
+        // b, c: parameters/local variables (tham số/biến cục bộ)
+        // -> local scope (phạm vi cục bộ/phạm vi địa phương)
+        // tức là biến b, c có phạm vi hoạt động trong hàm
+        function sum(b, c) {
+            console.log("a2: " + a); // 1
+            console.log("b1: " + b); // 2
+            console.log("c1: " + c); // 3
+
+            // d: local variable (biến cục bộ)
+            // -> local scope/function scope (phạm vi cục bộ/phạm vi hàm)
+            var d = 4; 
+            console.log("d1: " + d); // 4
+
+            if (d > 1) {
+                console.log("d3: " + d); // 4
+            }
+        }
+
+        sum(2, 3);
+
+        // console.log("b2: " + b); // error: b is not defined
+        // console.log("c2: " + c); // error: c is not defined
+        // console.log("d2: " + d); // error: d is not defined
+    </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Variable scope with Var, Let in Function</title>
+  </head>
+  <body>
+    <script>
+      function testVar() {
+        var a = 3;
+        // var a = 5; // var -> hoisting => a = 5
+
+        if (a > 2) {
+          var a = 5; // var -> hoisting => a = 5
+          console.log("a1: " + a); // ? -> 5
+        }
+        console.log("a2: " + a); // ? -> 5
+      }
+
+      testVar();
+
+      function testLet() {
+        let b = 3; 
+
+        if (b > 2) {
+          let b = 5; // let -> block scope if
+          console.log("b1: " + b); // ? -> 5
+        }
+        console.log("b2: " + b); // ? -> 3
+      }
+
+      testLet();
+    </script>
+  </body>
+</html>

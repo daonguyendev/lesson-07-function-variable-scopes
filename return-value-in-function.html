@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Return value in function</title>
+  </head>
+  <body>
+    <script>
+      // Viết hàm kiểm tra 1 số n bất kỳ có tồn tại trong
+      // dãy số cho trước [1, 3, 4, 6, 7, 8] hay không.
+      var arr = [1, 3, 4, 6, 7, 8];
+
+      function isExists(n, arr) {
+        for (var i = 0; i < arr.length; i++) {
+          if (arr[i] === n) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      var n = Number(prompt("Enter n: "));
+
+      if (isExists(n, arr)) {
+        alert(`${n} is exist in array!`);
+      } else {
+        alert(`${n} is NOT exist in array!`);
+      }
+    </script>
+  </body>
+</html>
